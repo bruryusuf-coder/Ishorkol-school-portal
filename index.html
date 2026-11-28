@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ইশোরকোল পশ্চিম পাড়া সরকারি প্রাথমিক বিদ্যালয় — অনলাইন স্কুল ও ফলাফল পোর্টাল ২০২৬</title>
+  <style>
+    :root {
+      --primary: #1558b0;
+      --primary-dark: #0d3f82;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --good: #15803d;
+      --warn: #d97706;
+      --bad: #b91c1c;
+    }
+
+    * { box-sizing: border-box; font-family: "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .header-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(13, 63, 130, 0.18);
+    }
+    .header-banner h1 { margin: 0; font-size: 21px; }
+    .header-banner p { margin: 4px 0 0; font-size: 13.5px; opacity: 0.95; }
+
+    .role-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--warn);
+    }
+    .status-dot.connected { background: var(--good); }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      background: var(--card);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .nav-btn {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-card .num { font-size: 23px; font-weight: 800; color: var(--primary); }
+    .stat-card .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .class-btn, .action-btn {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .class-btn.active, .action-btn.primary { background: var(--primary); color: #fff; }
+    .action-btn.success { background: var(--good); border-color: var(--good); color: #fff; }
+    .action-btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+    input, select, textarea {
+      padding: 6px 8px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
+    th { background: #e2e8f0; font-weight: 700; }
+    td input[type="text"], td input[type="number"] { width: 100%; min-width: 46px; text-align: center; }
+    td input.left { text-align: left; min-width: 135px; }
+
+    .grade-pill {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .report-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; margin-bottom: 16px; }
+    .rc-head { background: var(--primary); color: #fff; padding: 12px; border-radius: 8px; text-align: center; }
+    .rc-head h2 { margin: 0; font-size: 19px; }
+    .rc-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 4px; font-weight: 700; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 48px; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 12.5px; }
+    .bar-track { background: #e2e8f0; height: 9px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .signatures { display: flex; justify-content: space-between; margin-top: 32px; font-size: 12.5px; color: var(--muted); }
+    .sig-line { border-top: 1px dashed #64748b; width: 145px; text-align: center; padding-top: 4px; }
+
+    .notice-item {
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hint-text { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .student-lookup-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .panel, .report-card { border: none; padding: 0; }
+      .page-break { page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-banner">
+      <h1 id="schoolNameEl">ইশোরকোল পশ্চিম পাড়া সরকারি প্রাথমিক বিদ্যালয়</h1>
+      <p id="schoolAddrEl">কাকিনা, কালিগঞ্জ, লালমনিরহাট</p>
+      <p>অনলাইন স্কুল ম্যানেজমেন্ট ও শিক্ষার্থী ফলাফল পোর্টাল — <span id="schoolYearBanner">২০২৬</span></p>
+    </div>
+
+    <div class="role-strip no-print">
+      <div>
+        <span class="status-dot" id="cloudDot"></span>
+        <strong id="cloudStatusText">লোকাল মোড (ক্লাউড লিংক সেট করলে সবার জন্য লাইভ হবে)</strong>
+      </div>
+      <div class="btn-group">
+        <span id="roleBadge"><strong>বর্তমান মোড:</strong> শিক্ষার্থী / অভিভাবক ভিউ</span>
+        <button class="action-btn" id="btnToggleRole" onclick="toggleTeacherLogin()">🔐 শিক্ষক মোড</button>
+        <button class="action-btn success" id="btnCloudSync" onclick="syncToCloud()" style="display:none;">☁️ অনলাইনে পাবলিশ/সিঙ্ক</button>
+        <button class="action-btn" onclick="pullFromCloud()">🔄 লাইভ ডেটা রিফ্রেশ</button>
+      </div>
+    </div>
+
+    <div class="nav-bar no-print">
+      <button class="nav-btn active" data-tab="studentPortal" onclick="switchTab('studentPortal')">🎓 শিক্ষার্থী ফলাফল পোর্টাল</button>
+      <button class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">🏠 ড্যাশবোর্ড</button>
+      <button class="nav-btn" data-tab="students" onclick="switchTab('students')">👨‍🎓 শিক্ষার্থী তালিকা</button>
+      <button class="nav-btn" data-tab="attendance" onclick="switchTab('attendance')">✅ দৈনিক হাজিরা</button>
+      <button class="nav-btn" data-tab="results" onclick="switchTab('results')">📋 ফলাফল রেজিস্টার</button>
+      <button class="nav-btn" data-tab="reportcard" onclick="switchTab('reportcard')">📄 রিপোর্ট কার্ড</button>
+      <button class="nav-btn" data-tab="teachers" onclick="switchTab('teachers')">👩‍🏫 শিক্ষক ও নোটিশ</button>
+      <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ অনলাইন সেটিংস ও ব্যাকআপ</button>
+    </div>
+
+    <!-- 0. STUDENT PORTAL (PUBLIC VIEW FOR STUDENTS & PARENTS) -->
+    <div id="tab-studentPortal" class="tab-section">
+      <div class="panel">
+        <h3 style="margin-top:0;">শিক্ষার্থী ও অভিভাবক ফলাফল অনুসন্ধান</h3>
+        <div class="student-lookup-box no-print">
+          <div class="toolbar-row" style="margin-bottom:0; justify-content:flex-start; gap:12px;">
+            <label><strong>শ্রেণি:</strong>
+              <select id="spClassSelect" onchange="populateStudentLookup()">
+                <option value="প্রথম">প্রথম</option>
+                <option value="দ্বিতীয়">দ্বিতীয়</option>
+                <option value="তৃতীয়" selected>তৃতীয়</option>
+                <option value="চতুর্থ">চতুর্থ</option>
+                <option value="পঞ্চম">পঞ্চম</option>
+              </select>
+            </label>
+            <label><strong>রোল নম্বর:</strong>
+              <input type="number" id="spRollInput" min="1" placeholder="যেমন: 1" style="width:90px;" oninput="lookupStudentByRoll()" />
+            </label>
+            <label><strong>অথবা তালিকা থেকে নির্বাচন:</strong>
+              <select id="spStudentSelect" onchange="renderStudentPortalCard()"></select>
+            </label>
+            <button class="action-btn primary" onclick="window.print()">🖨️ মার্কশিট প্রিন্ট</button>
+          </div>
+        </div>
+        <div id="studentPortalCardBox"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0;">বিদ্যালয়ের সর্বশেষ নোটিশ</h3>
+        <div id="portalNoticesList"></div>
+      </div>
+    </div>
+
+    <!-- 1. DASHBOARD -->
+    <div id="tab-dashboard" class="tab-section" style="display:none;">
+      <div class="stats-grid" id="dashboardStats"></div>
+      <div class="panel">
+        <h3 style="margin-top:0;">শ্রেণিভিত্তিক শিক্ষার্থী, উপস্থিতি ও ফলাফল সারসংক্ষেপ</h3>
+        <div class="table-wrap">
+          <table id="dashboardClassTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. STUDENTS -->
+    <div id="tab-students" class="tab-section" style="display:none;">
+      <div class="panel">
+        <div class="toolbar-row no-print">
+          <div class="btn-group" id="studentClassTabs"></div>
+          <div class="btn-group">
+            <button class="action-btn primary" onclick="addStudent()">+ নতুন শিক্ষার্থী</button>
+            <button class="action-btn" onclick="window.print()">🖨️ তালিকা প্রিন্ট</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="studentsTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ATTENDANCE -->
+    <div id="tab-attendance" class="tab-section" style="display:none;">
+      <div class="panel">
+        <div class="toolbar-row no-print">
+          <div class="btn-group" id="attClassTabs"></div>
+          <div class="btn-group">
+            <label><strong>তারিখ:</strong> <input type="date" id="attDate" onchange="renderAttendance()" /></label>
+            <button class="action-btn success" onclick="markAllPresent()">সকলকে উপস্থিত দিন</button>
+            <button class="action-btn" onclick="window.print()">🖨️ হাজিরা প্রিন্ট</button>
+          </div>
+        </div>
+        <div id="attSummaryBar" style="margin-bottom:10px; font-weight:700; color:var(--primary-dark);"></div>
+        <div class="table-wrap">
+          <table id="attendanceTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. RESULT REGISTER -->
+    <div id="tab-results" class="tab-section" style="display:none;">
+      <div class="panel">
+        <div class="toolbar-row no-print">
+          <div class="btn-group" id="resClassTabs"></div>
+          <div class="btn-group">
+            <button class="action-btn primary" onclick="addStudent()">+ নতুন শিক্ষার্থী</button>
+            <button class="action-btn" onclick="exportResultCSV()">📥 এক্সেল (CSV)</button>
+            <button class="action-btn" onclick="window.print()">🖨️ রেজিস্টার প্রিন্ট</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="resultsTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. REPORT CARD -->
+    <div id="tab-reportcard" class="tab-section" style="display:none;">
+      <div class="panel">
+        <div class="toolbar-row no-print">
+          <div class="btn-group" id="rcClassTabs"></div>
+          <div class="btn-group">
+            <label for="rcStudentSelect"><strong>শিক্ষার্থী:</strong></label>
+            <select id="rcStudentSelect" onchange="renderReportCard()"></select>
+            <button class="action-btn primary" onclick="window.print()">🖨️ প্রিন্ট</button>
+            <button class="action-btn" onclick="printAllReportCards()">🖨️ শ্রেণির সব কার্ড</button>
+          </div>
+        </div>
+        <div id="reportCardContainer"></div>
+      </div>
+    </div>
+
+    <!-- 6. TEACHERS & NOTICES -->
+    <div id="tab-teachers" class="tab-section" style="display:none;">
+      <div class="panel">
+        <div class="toolbar-row">
+          <h3 style="margin:0;">শিক্ষকমণ্ডলীর তথ্য</h3>
+          <button class="action-btn primary no-print" onclick="addTeacher()">+ শিক্ষক যোগ করুন</button>
+        </div>
+        <div class="table-wrap">
+          <table id="teachersTable"></table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0;">বিদ্যালয় নোটিশ বোর্ড</h3>
+        <div class="toolbar-row no-print">
+          <input type="text" id="noticeTitle" placeholder="নোটিশের শিরোনাম..." style="flex:1; min-width:180px;" />
+          <input type="text" id="noticeBody" placeholder="বিস্তারিত বিবরণ..." style="flex:2; min-width:220px;" />
+          <button class="action-btn primary" onclick="addNotice()">নোটিশ প্রকাশ করুন</button>
+        </div>
+        <div id="noticesList"></div>
+      </div>
+    </div>
+
+    <!-- 7. SETTINGS & CLOUD SYNC -->
+    <div id="tab-settings" class="tab-section" style="display:none;">
+      <div class="panel">
+        <h3 style="margin-top:0;">অনলাইন ক্লাউড ডাটাবেস সেটআপ (সবার জন্য লাইভ অ্যাক্সেস)</h3>
+        <p style="font-size:13px; color:var(--muted);">
+          ইন্টারনেটে GitHub Pages / Netlify-এ এই ফাইলটি হোস্ট করে নিচে আপনার <strong>JSONBin / Firebase / Apps Script</strong> Endpoint URL ও শিক্ষক PIN সেট করলে—আপনি যেকোনো জায়গা থেকে নম্বর আপডেট করলে শিক্ষার্থীরাও সঙ্গে সঙ্গে তাদের ফোন থেকে দেখতে পারবে।
+        </p>
+        <div style="display:grid; gap:10px; max-width:600px;">
+          <label>Cloud JSON Endpoint URL (ঐচ্ছিক):<br/><input type="text" id="setCloudUrl" placeholder="https://api.jsonbin.io/v3/b/..." style="width:100%;" /></label>
+          <label>Cloud API Key / Header Token (প্রয়োজনে):<br/><input type="text" id="setCloudKey" placeholder="X-Master-Key বা Bearer টোকেন" style="width:100%;" /></label>
+          <label>শিক্ষক এডিট PIN কোড:<br/><input type="text" id="setTeacherPin" placeholder="2026" style="width:160px;" /></label>
+          <label>বিদ্যালয়ের নাম:<br/><input type="text" id="setSchoolName" style="width:100%;" /></label>
+          <label>ঠিকানা:<br/><input type="text" id="setSchoolAddr" style="width:100%;" /></label>
+          <label>শিক্ষাবর্ষ:<br/><input type="text" id="setYear" style="width:100%;" /></label>
+          <button class="action-btn primary" style="width:fit-content;" onclick="saveSettings()">সেটিংস সংরক্ষণ করুন</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0;">ব্যাকআপ ও রিসেট</h3>
+        <div class="btn-group">
+          <button class="action-btn success" onclick="exportBackup()">💾 ব্যাকআপ সেভ (.json)</button>
+          <button class="action-btn" onclick="document.getElementById('backupFile').click()">📂 ব্যাকআপ লোড</button>
+          <input type="file" id="backupFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          <button class="action-btn danger" onclick="factoryReset()">⚠️ সব রিসেট</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLASSES = ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম"];
+    const SUBJECTS_BY_CLASS = {
+      "প্রথম": [
+        { key: "bangla", name: "বাংলা", caMax: 100, saMax: 0, full: 100 },
+        { key: "english", name: "ইংরেজি", caMax: 100, saMax: 0, full: 100 },
+        { key: "math", name: "গণিত", caMax: 100, saMax: 0, full: 100 },
+        { key: "pe", name: "শা.ওমা.স্বা.শি", caMax: 50, saMax: 0, full: 50 },
+        { key: "arts", name: "শিল্পকলা", caMax: 100, saMax: 0, full: 100 }
+      ],
+      "দ্বিতীয়": [
+        { key: "bangla", name: "বাংলা", caMax: 100, saMax: 0, full: 100 },
+        { key: "english", name: "ইংরেজি", caMax: 100, saMax: 0, full: 100 },
+        { key: "math", name: "গণিত", caMax: 100, saMax: 0, full: 100 },
+        { key: "pe", name: "শা.ওমা.স্বা.শি", caMax: 50, saMax: 0, full: 50 },
+        { key: "arts", name: "শিল্পকলা", caMax: 100, saMax: 0, full: 100 }
+      ],
+      "তৃতীয়": [
+        { key: "bangla", name: "বাংলা", caMax: 30, saMax: 70, full: 100 },
+        { key: "english", name: "ইংরেজি", caMax: 30, saMax: 70, full: 100 },
+        { key: "math", name: "গণিত", caMax: 30, saMax: 70, full: 100 },
+        { key: "bgs", name: "বা.ওবি", caMax: 30, saMax: 70, full: 100 },
+        { key: "science", name: "প্রা.বি", caMax: 30, saMax: 70, full: 100 },
+        { key: "religion", name: "ধর্ম", caMax: 30, saMax: 70, full: 100 },
+        { key: "pe", name: "শা.ওমা.স্বা.শি", caMax: 50, saMax: 0, full: 50 },
+        { key: "arts", name: "শিল্পকলা", caMax: 100, saMax: 0, full: 100 }
+      ],
+      "চতুর্থ": [
+        { key: "bangla", name: "বাংলা", caMax: 30, saMax: 70, full: 100 },
+        { key: "english", name: "ইংরেজি", caMax: 30, saMax: 70, full: 100 },
+        { key: "math", name: "গণিত", caMax: 30, saMax: 70, full: 100 },
+        { key: "bgs", name: "বা.ওবি", caMax: 30, saMax: 70, full: 100 },
+        { key: "science", name: "প্রা.বি", caMax: 30, saMax: 70, full: 100 },
+        { key: "religion", name: "ধর্ম", caMax: 30, saMax: 70, full: 100 },
+        { key: "pe", name: "শা.ওমা.স্বা.শি", caMax: 50, saMax: 0, full: 50 },
+        { key: "arts", name: "শিল্পকলা", caMax: 100, saMax: 0, full: 100 }
+      ],
+      "পঞ্চম": [
+        { key: "bangla", name: "বাংলা", caMax: 30, saMax: 70, full: 100 },
+        { key: "english", name: "ইংরেজি", caMax: 30, saMax: 70, full: 100 },
+        { key: "math", name: "গণিত", caMax: 30, saMax: 70, full: 100 },
+        { key: "bgs", name: "বা.ওবি", caMax: 30, saMax: 70, full: 100 },
+        { key: "science", name: "প্রা.বি", caMax: 30, saMax: 70, full: 100 },
+        { key: "religion", name: "ধর্ম", caMax: 30, saMax: 70, full: 100 },
+        { key: "pe", name: "শা.ওমা.স্বা.শি", caMax: 50, saMax: 0, full: 50 },
+        { key: "arts", name: "শিল্পকলা", caMax: 100, saMax: 0, full: 100 }
+      ]
+    };
+
+    const STORAGE_KEY = "ishorkol_online_portal_2026_v1";
+    let isTeacherMode = false;
+
+    function getSubjects(c) { return SUBJECTS_BY_CLASS[c] || SUBJECTS_BY_CLASS["তৃতীয়"]; }
+
+    function makeStudent(c, roll, name = "") {
+      const marks = {};
+      getSubjects(c).forEach(s => { marks[s.key] = { ca: "", sa: s.saMax > 0 ? "" : null }; });
+      return { roll, name, father: "", mother: "", phone: "", gender: "ছাত্র", marks };
+    }
+
+    function defaultState() {
+      const students = {};
+      CLASSES.forEach(c => {
+        students[c] = [
+          makeStudent(c, 1, ""),
+          makeStudent(c, 2, ""),
+          makeStudent(c, 3, ""),
+          makeStudent(c, 4, ""),
+          makeStudent(c, 5, "")
+        ];
+      });
+      return {
+        schoolName: "ইশোরকোল পশ্চিম পাড়া সরকারি প্রাথমিক বিদ্যালয়",
+        schoolAddr: "কাকিনা, কালিগঞ্জ, লালমনিরহাট",
+        year: "২০২৬",
+        teacherPin: "2026",
+        cloudUrl: "",
+        cloudKey: "",
+        activeTab: "studentPortal",
+        selectedClass: "তৃতীয়",
+        students,
+        attendance: {},
+        teachers: [
+          { name: "মোহাম্মদ ইউসুফ আলী", designation: "সহকারী শিক্ষক", subject: "ইংরেজি ও বাংলা", phone: "" }
+        ],
+        notices: [
+          { date: new Date().toISOString().slice(0, 10), title: "অনলাইন ফলাফল পোর্টাল চালু", body: "শিক্ষার্থী ও অভিভাবকগণ শ্রেণি ও রোল নম্বর দিয়ে ফলাফল দেখতে পারবেন।" }
+        ]
+      };
+    }
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+      } catch (e) { return defaultState(); }
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+    function updateRoleUI() {
+      document.getElementById("roleBadge").innerHTML = isTeacherMode
+        ? `<strong>বর্তমান মোড:</strong> <span style="color:var(--good);">শিক্ষক (সম্পাদনা সক্রিয়)</span>`
+        : `<strong>বর্তমান মোড:</strong> শিক্ষার্থী / অভিভাবক ভিউ`;
+      document.getElementById("btnToggleRole").textContent = isTeacherMode ? "🔓 শিক্ষার্থী ভিউতে ফিরুন" : "🔐 শিক্ষক মোড";
+      document.getElementById("btnCloudSync").style.display = isTeacherMode ? "inline-block" : "none";
+
+      const dot = document.getElementById("cloudDot");
+      const txt = document.getElementById("cloudStatusText");
+      if (state.cloudUrl) {
+        dot.classList.add("connected");
+        txt.textContent = "ক্লাউড সংযুক্ত (অনলাইন লাইভ সিঙ্ক চালু)";
+      } else {
+        dot.classList.remove("connected");
+        txt.textContent = "লোকাল মোড (ক্লাউড লিংক সেট করলে সবার জন্য লাইভ হবে)";
+      }
+    }
+
+    function toggleTeacherLogin() {
+      if (isTeacherMode) {
+        isTeacherMode = false;
+        if (["students", "attendance", "settings"].includes(state.activeTab)) {
+          switchTab("studentPortal");
+        } else {
+          updateRoleUI();
+          renderCurrentTab();
+        }
+        return;
+      }
+      const pin = prompt("শিক্ষক মোডে প্রবেশ করতে PIN কোড দিন (ডিফল্ট: 2026):");
+      if (pin === null) return;
+      if (pin.trim() === (state.teacherPin || "2026")) {
+        isTeacherMode = true;
+        updateRoleUI();
+        renderCurrentTab();
+        alert("শিক্ষক মোড সক্রিয় হয়েছে। এখন আপনি সব তথ্য সম্পাদনা ও প্রিন্ট করতে পারবেন।");
+      } else {
+        alert("ভুল PIN কোড!");
+      }
+    }
+
+    function requireTeacher() {
+      if (!isTeacherMode) {
+        alert("তথ্য পরিবর্তন করতে '🔐 শিক্ষক মোড' চালু করুন।");
+        return false;
+      }
+      return true;
+    }
+
+    async function syncToCloud() {
+      if (!requireTeacher()) return;
+      if (!state.cloudUrl) return alert("আগে '⚙️ অনলাইন সেটিংস ও ব্যাকআপ' ট্যাবে Cloud Endpoint URL দিন।");
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (state.cloudKey) headers["X-Master-Key"] = state.cloudKey;
+        const res = await fetch(state.cloudUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error("Network error");
+        alert("অনলাইন ক্লাউডে সফলভাবে পাবলিশ/সিঙ্ক হয়েছে!");
+      } catch (e) {
+        alert("ক্লাউডে সিঙ্ক করতে সমস্যা হয়েছে। URL ও API Key যাচাই করুন।");
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!state.cloudUrl) return alert("কোনো Cloud Endpoint URL সেট করা নেই। লোকাল ডেটা দেখানো হচ্ছে।");
+      try {
+        const headers = {};
+        if (state.cloudKey) headers["X-Master-Key"] = state.cloudKey;
+        const res = await fetch(state.cloudUrl, { headers });
+        if (!res.ok) throw new Error("Fetch failed");
+        const data = await res.json();
+        const payload = data.record || data;
+        if (payload && payload.students) {
+          const keepUrl = state.cloudUrl, keepKey = state.cloudKey, keepPin = state.teacherPin;
+          state = Object.assign(defaultState(), payload);
+          state.cloudUrl = keepUrl; state.cloudKey = keepKey; state.teacherPin = keepPin;
+          saveState();
+          renderHeader();
+          renderCurrentTab();
+          alert("সর্বশেষ লাইভ ডেটা আপডেট হয়েছে!");
+        }
+      } catch (e) {
+        alert("লাইভ ডেটা আনতে সমস্যা হয়েছে।");
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".tab-section").forEach(s => s.style.display = "none");
+      document.getElementById("tab-" + tab).style.display = "block";
+      renderCurrentTab();
+    }
+
+    function renderHeader() {
+      document.getElementById("schoolNameEl").textContent = state.schoolName;
+      document.getElementById("schoolAddrEl").textContent = state.schoolAddr;
+      document.getElementById("schoolYearBanner").textContent = state.year;
+    }
+
+    function renderClassTabs(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = "";
+      CLASSES.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "class-btn" + (state.selectedClass === c ? " active" : "");
+        btn.textContent = `শ্রেণি: ${c}`;
+        btn.onclick = () => { state.selectedClass = c; saveState(); renderCurrentTab(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function calcStats(c, st) {
+      const subjects = getSubjects(c);
+      let grandTotal = 0, maxTotal = 0;
+      const subStats = subjects.map(s => {
+        maxTotal += s.full;
+        const m = (st.marks && st.marks[s.key]) || { ca: "", sa: null };
+        const hasCA = m.ca !== "" && m.ca !== null && !isNaN(Number(m.ca));
+        const hasSA = s.saMax > 0 && m.sa !== "" && m.sa !== null && !isNaN(Number(m.sa));
+        const caVal = hasCA ? Math.max(0, Math.min(s.caMax, Number(m.ca))) : 0;
+        const saVal = hasSA ? Math.max(0, Math.min(s.saMax, Number(m.sa))) : 0;
+        const total = (hasCA || hasSA) ? (caVal + saVal) : 0;
+        grandTotal += total;
+        const pct = s.full > 0 ? Math.round((total / s.full) * 100) : 0;
+        return { ...s, hasCA, hasSA, caVal, saVal, total, pct };
+      });
+      const pct = maxTotal > 0 ? (grandTotal / maxTotal) * 100 : 0;
+      let grade = "ঘ", status = "সহায়তা প্রয়োজন", color = "var(--bad)";
+      if (pct >= 80) { grade = "ক"; status = "অতি উত্তম"; color = "var(--good)"; }
+      else if (pct >= 60) { grade = "খ"; status = "উত্তম"; color = "var(--primary)"; }
+      else if (pct >= 40) { grade = "গ"; status = "সন্তোষজনক"; color = "var(--warn)"; }
+      return { grandTotal, maxTotal, pct, grade, status, color, subStats };
+    }
+
+    function getRanked(c) {
+      const list = state.students[c] || [];
+      const enriched = list.map(st => ({ st, stats: calcStats(c, st) }));
+      const sorted = [...enriched].sort((a, b) => b.stats.grandTotal - a.stats.grandTotal);
+      const rankMap = new Map();
+      sorted.forEach((it, i) => rankMap.set(it.st.roll, it.stats.grandTotal > 0 ? (i + 1) : "—"));
+      return enriched.map(it => ({ ...it, merit: rankMap.get(it.st.roll) }));
+    }
+
+    function buildSingleCardHtml(className, item, addBreak = false) {
+      const { st, stats, merit } = item;
+      const rows = stats.subStats.map(sub => `<tr>
+        <td style="text-align:left;"><strong>${sub.name}</strong></td>
+        <td>${sub.hasCA ? sub.caVal : "—"}</td>
+        <td>${sub.saMax > 0 ? (sub.hasSA ? sub.saVal : "—") : "—"}</td>
+        <td><strong>${sub.total}</strong></td>
+        <td>${sub.full}</td>
+      </tr>`).join("");
+
+      const bars = stats.subStats.map(sub => `<div class="bar-row">
+        <div>${sub.name}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sub.pct)}%; background:${sub.pct>=80?'var(--good)':(sub.pct>=40?'var(--primary)':'var(--bad)')};"></div></div>
+        <div style="text-align:right; font-weight:700;">${sub.pct}%</div>
+      </div>`).join("");
+
+      return `<div class="report-card ${addBreak ? 'page-break' : ''}">
+        <div class="rc-head">
+          <h2>${esc(state.schoolName)}</h2>
+          <div style="font-size:13px;">${esc(state.schoolAddr)}</div>
+          <div style="font-size:12px; margin-top:4px;">মূল্যায়ন ${esc(state.year)} — ফলাফল রিপোর্ট কার্ড</div>
+        </div>
+        <div class="rc-meta">
+          <div>শ্রেণি: ${className}</div>
+          <div>রোল: ${st.roll}</div>
+          <div>নাম: ${esc(st.name || "—")}</div>
+        </div>
+        <table style="margin-bottom:12px;">
+          <thead><tr><th>বিষয়</th><th>ধারাবাহিক</th><th>সামষ্টিক</th><th>মোট</th><th>পূর্ণমান</th></tr></thead>
+          <tbody>${rows}<tr><td><strong>সর্বমোট</strong></td><td>—</td><td>—</td><td><strong>${stats.grandTotal}</strong></td><td><strong>${stats.maxTotal}</strong></td></tr></tbody>
+        </table>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="num" style="font-size:18px;">${stats.pct.toFixed(1)}%</div><div class="lbl">শতকরা</div></div>
+          <div class="stat-card"><div class="num" style="font-size:18px;"><span class="grade-pill" style="background:${stats.color}">${stats.grade}</span></div><div class="lbl">গ্রেড</div></div>
+          <div class="stat-card"><div class="num" style="font-size:15px;">${stats.status}</div><div class="lbl">অবস্থান</div></div>
+          <div class="stat-card"><div class="num" style="font-size:18px;">${merit}</div><div class="lbl">মেধাক্রম</div></div>
+        </div>
+        <div>${bars}</div>
+        <div class="signatures">
+          <div class="sig-line">শ্রেণি শিক্ষকের স্বাক্ষর</div>
+          <div class="sig-line">প্রধান শিক্ষকের স্বাক্ষর</div>
+          <div class="sig-line">অভিভাবকের স্বাক্ষর</div>
+        </div>
+      </div>`;
+    }
+
+    // --- STUDENT PORTAL ---
+    function renderStudentPortal() {
+      const cSel = document.getElementById("spClassSelect");
+      if (!cSel.value) cSel.value = state.selectedClass;
+      populateStudentLookup();
+      document.getElementById("portalNoticesList").innerHTML = state.notices.map(n => `
+        <div class="notice-item">
+          <div>
+            <strong>${esc(n.title)}</strong> <span style="font-size:12px; color:var(--muted);">(${esc(n.date)})</span>
+            <div style="font-size:13px; margin-top:4px;">${esc(n.body)}</div>
+          </div>
+        </div>
+      `).join("") || "<p>কোনো নোটিশ নেই।</p>";
+    }
+
+    function populateStudentLookup() {
+      const c = document.getElementById("spClassSelect").value;
+      const ranked = getRanked(c);
+      const sel = document.getElementById("spStudentSelect");
+      sel.innerHTML = ranked.map(({ st }) => `<option value="${st.roll}">রোল ${st.roll} — ${esc(st.name || "শিক্ষার্থী")}</option>`).join("");
+      renderStudentPortalCard();
+    }
+
+    function lookupStudentByRoll() {
+      const rollVal = Number(document.getElementById("spRollInput").value);
+      if (!rollVal) return;
+      const c = document.getElementById("spClassSelect").value;
+      const ranked = getRanked(c);
+      const found = ranked.find(r => Number(r.st.roll) === rollVal);
+      if (found) {
+        document.getElementById("spStudentSelect").value = String(found.st.roll);
+        renderStudentPortalCard();
+      }
+    }
+
+    function renderStudentPortalCard() {
+      const c = document.getElementById("spClassSelect").value;
+      const ranked = getRanked(c);
+      const roll = Number(document.getElementById("spStudentSelect").value || (ranked[0] && ranked[0].st.roll));
+      const item = ranked.find(r => r.st.roll === roll) || ranked[0];
+      const box = document.getElementById("studentPortalCardBox");
+      if (!item) { box.innerHTML = "<p>কোনো ফলাফল পাওয়া যায়নি।</p>"; return; }
+      box.innerHTML = buildSingleCardHtml(c, item, false);
+    }
+
+    // --- DASHBOARD ---
+    function renderDashboard() {
+      const today = document.getElementById("attDate")?.value || todayStr();
+      let totalStudents = 0, totalPresent = 0, totalEvaluated = 0;
+      let rows = "";
+      CLASSES.forEach(c => {
+        const list = state.students[c] || [];
+        const attMap = (state.attendance[today] && state.attendance[today][c]) || {};
+        let present = 0, evaluated = 0;
+        list.forEach(s => {
+          if (attMap[s.roll] === "P") present++;
+          if (calcStats(c, s).grandTotal > 0) evaluated++;
+        });
+        totalStudents += list.length;
+        totalPresent += present;
+        totalEvaluated += evaluated;
+        rows += `<tr><td><strong>${c} শ্রেণি</strong></td><td>${list.length} জন</td><td>${present} জন</td><td>${list.length - present} জন</td><td>${evaluated} জন</td></tr>`;
+      });
+      document.getElementById("dashboardStats").innerHTML = `
+        <div class="stat-card"><div class="num">${totalStudents}</div><div class="lbl">মোট শিক্ষার্থী</div></div>
+        <div class="stat-card"><div class="num" style="color:var(--good);">${totalPresent}</div><div class="lbl">আজকের উপস্থিতি</div></div>
+        <div class="stat-card"><div class="num" style="color:var(--accent);">${totalEvaluated}</div><div class="lbl">ফলাফল এন্ট্রি</div></div>
+        <div class="stat-card"><div class="num">${state.teachers.length}</div><div class="lbl">মোট শিক্ষক</div></div>
+      `;
+      document.getElementById("dashboardClassTable").innerHTML = `
+        <thead><tr><th>শ্রেণি</th><th>শিক্ষার্থী</th><th>উপস্থিত</th><th>অনুপস্থিত</th><th>ফলাফল এন্ট্রি</th></tr></thead>
+        <tbody>${rows}</tbody>
+      `;
+    }
+
+    // --- STUDENTS ---
+    function renderStudents() {
+      renderClassTabs("studentClassTabs");
+      const list = state.students[state.selectedClass] || [];
+      const dis = isTeacherMode ? "" : "disabled";
+      const rows = list.map((s, idx) => `<tr>
+        <td>${s.roll}</td>
+        <td><input class="left" ${dis} type="text" value="${esc(s.name)}" oninput="updStudent(${idx},'name',this.value)" /></td>
+        <td><select ${dis} onchange="updStudent(${idx},'gender',this.value)">
+          <option value="ছাত্র" ${s.gender==='ছাত্র'?'selected':''}>ছাত্র</option>
+          <option value="ছাত্রী" ${s.gender==='ছাত্রী'?'selected':''}>ছাত্রী</option>
+        </select></td>
+        <td><input class="left" ${dis} type="text" value="${esc(s.father)}" oninput="updStudent(${idx},'father',this.value)" /></td>
+        <td><input class="left" ${dis} type="text" value="${esc(s.mother)}" oninput="updStudent(${idx},'mother',this.value)" /></td>
+        <td><input ${dis} type="text" value="${esc(s.phone)}" oninput="updStudent(${idx},'phone',this.value)" /></td>
+        <td class="no-print"><button class="action-btn danger" onclick="delStudent(${idx})">মুছুন</button></td>
+      </tr>`).join("");
+      document.getElementById("studentsTable").innerHTML = `
+        <thead><tr><th>রোল</th><th>নাম</th><th>লিঙ্গ</th><th>পিতার নাম</th><th>মাতার নাম</th><th>মোবাইল</th><th class="no-print">অ্যাকশন</th></tr></thead>
+        <tbody>${rows}</tbody>
+      `;
+    }
+
+    function updStudent(idx, field, val) {
+      if (!requireTeacher()) return;
+      state.students[state.selectedClass][idx][field] = val;
+      saveState();
+    }
+
+    function addStudent() {
+      if (!requireTeacher()) return;
+      const list = state.students[state.selectedClass];
+      const nextRoll = list.length ? Math.max(...list.map(s => Number(s.roll) || 0)) + 1 : 1;
+      list.push(makeStudent(state.selectedClass, nextRoll, ""));
+      saveState();
+      renderCurrentTab();
+    }
+
+    function delStudent(idx) {
+      if (!requireTeacher()) return;
+      if (!confirm("মুছে ফেলতে চান?")) return;
+      state.students[state.selectedClass].splice(idx, 1);
+      saveState();
+      renderStudents();
+    }
+
+    // --- ATTENDANCE ---
+    function renderAttendance() {
+      renderClassTabs("attClassTabs");
+      const dateInput = document.getElementById("attDate");
+      if (!dateInput.value) dateInput.value = todayStr();
+      const d = dateInput.value, c = state.selectedClass;
+      if (!state.attendance[d]) state.attendance[d] = {};
+      if (!state.attendance[d][c]) state.attendance[d][c] = {};
+      const list = state.students[c] || [];
+      let pCount = 0;
+      const rows = list.map(s => {
+        const status = state.attendance[d][c][s.roll] || "A";
+        if (status === "P") pCount++;
+        return `<tr>
+          <td>${s.roll}</td>
+          <td style="text-align:left;"><strong>${esc(s.name || "শিক্ষার্থী")}</strong></td>
+          <td>
+            <button class="action-btn ${status==='P'?'success':''}" onclick="setAtt(${s.roll},'P')">উপস্থিত (P)</button>
+            <button class="action-btn ${status==='A'?'danger':''}" onclick="setAtt(${s.roll},'A')">অনুপস্থিত (A)</button>
+          </td>
+        </tr>`;
+      }).join("");
+      document.getElementById("attSummaryBar").textContent = `তারিখ: ${d} | শ্রেণি: ${c} | মোট: ${list.length} | উপস্থিত: ${pCount}`;
+      document.getElementById("attendanceTable").innerHTML = `<thead><tr><th>রোল</th><th>নাম</th><th>হাজিরা</th></tr></thead><tbody>${rows}</tbody>`;
+    }
+
+    function setAtt(roll, st) {
+      if (!requireTeacher()) return;
+      const d = document.getElementById("attDate").value || todayStr();
+      const c = state.selectedClass;
+      if (!state.attendance[d]) state.attendance[d] = {};
+      if (!state.attendance[d][c]) state.attendance[d][c] = {};
+      state.attendance[d][c][roll] = st;
+      saveState();
+      renderAttendance();
+    }
+
+    function markAllPresent() {
+      if (!requireTeacher()) return;
+      const d = document.getElementById("attDate").value || todayStr();
+      const c = state.selectedClass;
+      if (!state.attendance[d]) state.attendance[d] = {};
+      state.attendance[d][c] = {};
+      (state.students[c] || []).forEach(s => { state.attendance[d][c][s.roll] = "P"; });
+      saveState();
+      renderAttendance();
+    }
+
+    // --- RESULTS ---
+    function renderResults() {
+      renderClassTabs("resClassTabs");
+      const subjects = getSubjects(state.selectedClass);
+      const ranked = getRanked(state.selectedClass);
+      const dis = isTeacherMode ? "" : "disabled";
+      let h1 = `<tr><th rowspan="2">রোল</th><th rowspan="2">নাম</th>`;
+      let h2 = `<tr>`;
+      subjects.forEach(s => {
+        h1 += `<th colspan="${s.saMax > 0 ? 3 : 2}">${s.name}</th>`;
+        h2 += `<th>ধা (${s.caMax})</th>`;
+        if (s.saMax > 0) h2 += `<th>সা (${s.saMax})</th>`;
+        h2 += `<th>মোট</th>`;
+      });
+      h1 += `<th rowspan="2">সর্বমোট</th><th rowspan="2">শতকরা</th><th rowspan="2">গ্রেড</th><th rowspan="2">অবস্থান</th><th rowspan="2">মেধাক্রম</th></tr>`;
+      h2 += `</tr>`;
+
+      const body = ranked.map(({ st, stats, merit }, idx) => {
+        let row = `<tr><td>${st.roll}</td><td><input class="left" ${dis} type="text" value="${esc(st.name)}" oninput="updStudent(${idx},'name',this.value)" /></td>`;
+        stats.subStats.forEach(sub => {
+          const rawM = (st.marks && st.marks[sub.key]) || { ca: "", sa: "" };
+          row += `<td><input ${dis} type="number" min="0" max="${sub.caMax}" value="${rawM.ca ?? ""}" oninput="updMark(${idx},'${sub.key}','ca',this.value)" /></td>`;
+          if (sub.saMax > 0) row += `<td><input ${dis} type="number" min="0" max="${sub.saMax}" value="${rawM.sa ?? ""}" oninput="updMark(${idx},'${sub.key}','sa',this.value)" /></td>`;
+          row += `<td><strong>${sub.total}</strong></td>`;
+        });
+        row += `<td><strong>${stats.grandTotal}</strong>/${stats.maxTotal}</td>
+          <td>${stats.pct.toFixed(1)}%</td>
+          <td><span class="grade-pill" style="background:${stats.color}">${stats.grade}</span></td>
+          <td>${stats.status}</td>
+          <td><strong>${merit}</strong></td></tr>`;
+        return row;
+      }).join("");
+      document.getElementById("resultsTable").innerHTML = `<thead>${h1}${h2}</thead><tbody>${body}</tbody>`;
+    }
+
+    function updMark(idx, key, field, val) {
+      if (!requireTeacher()) return;
+      const st = state.students[state.selectedClass][idx];
+      if (!st.marks) st.marks = {};
+      if (!st.marks[key]) st.marks[key] = { ca: "", sa: "" };
+      st.marks[key][field] = val === "" ? "" : Number(val);
+      saveState();
+      renderResults();
+    }
+
+    function renderReportCard() {
+      renderClassTabs("rcClassTabs");
+      const ranked = getRanked(state.selectedClass);
+      const sel = document.getElementById("rcStudentSelect");
+      const prev = sel.value;
+      sel.innerHTML = ranked.map(({ st }) => `<option value="${st.roll}">রোল ${st.roll} — ${esc(st.name || "শিক্ষার্থী")}</option>`).join("");
+      if (prev && ranked.some(r => String(r.st.roll) === prev)) sel.value = prev;
+      const roll = Number(sel.value || (ranked[0] && ranked[0].st.roll));
+      const item = ranked.find(r => r.st.roll === roll) || ranked[0];
+      const box = document.getElementById("reportCardContainer");
+      box.innerHTML = item ? buildSingleCardHtml(state.selectedClass, item, false) : "<p>কোনো শিক্ষার্থী নেই।</p>";
+    }
+
+    function printAllReportCards() {
+      const ranked = getRanked(state.selectedClass);
+      if (!ranked.length) return;
+      const box = document.getElementById("reportCardContainer");
+      box.innerHTML = ranked.map((it, idx) => buildSingleCardHtml(state.selectedClass, it, idx < ranked.length - 1)).join("");
+      window.print();
+      setTimeout(renderReportCard, 500);
+    }
+
+    function exportResultCSV() {
+      const subjects = getSubjects(state.selectedClass);
+      const ranked = getRanked(state.selectedClass);
+      let headers = ["রোল", "নাম"];
+      subjects.forEach(s => {
+        headers.push(`${s.name}_ধারাবাহিক`);
+        if (s.saMax > 0) headers.push(`${s.name}_সামষ্টিক`);
+        headers.push(`${s.name}_মোট`);
+      });
+      headers.push("সর্বমোট", "শতকরা", "গ্রেড", "অবস্থান", "মেধাক্রম");
+      const lines = [headers.join(",")];
+      ranked.forEach(({ st, stats, merit }) => {
+        const row = [st.roll, `"${(st.name || "").replace(/"/g, '""')}"`];
+        stats.subStats.forEach(sub => {
+          row.push(sub.hasCA ? sub.caVal : 0);
+          if (sub.saMax > 0) row.push(sub.hasSA ? sub.saVal : 0);
+          row.push(sub.total);
+        });
+        row.push(stats.grandTotal, `${stats.pct.toFixed(1)}%`, stats.grade, `"${stats.status}"`, merit);
+        lines.push(row.join(","));
+      });
+      const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Result_${state.selectedClass}_2026.csv`;
+      a.click();
+    }
+
+    // --- TEACHERS & NOTICES ---
+    function renderTeachers() {
+      const dis = isTeacherMode ? "" : "disabled";
+      const tRows = state.teachers.map((t, i) => `<tr>
+        <td>${i + 1}</td>
+        <td><input class="left" ${dis} type="text" value="${esc(t.name)}" oninput="updTeacher(${i},'name',this.value)" /></td>
+        <td><input class="left" ${dis} type="text" value="${esc(t.designation)}" oninput="updTeacher(${i},'designation',this.value)" /></td>
+        <td><input class="left" ${dis} type="text" value="${esc(t.subject)}" oninput="updTeacher(${i},'subject',this.value)" /></td>
+        <td><input ${dis} type="text" value="${esc(t.phone)}" oninput="updTeacher(${i},'phone',this.value)" /></td>
+        <td class="no-print"><button class="action-btn danger" onclick="delTeacher(${i})">মুছুন</button></td>
+      </tr>`).join("");
+      document.getElementById("teachersTable").innerHTML = `<thead><tr><th>ক্রমিক</th><th>নাম</th><th>পদবি</th><th>বিষয়</th><th>মোবাইল</th><th class="no-print">অ্যাকশন</th></tr></thead><tbody>${tRows}</tbody>`;
+      document.getElementById("noticesList").innerHTML = state.notices.map((n, i) => `
+        <div class="notice-item">
+          <div><strong>${esc(n.title)}</strong> <span style="font-size:12px; color:var(--muted);">(${esc(n.date)})</span><div style="font-size:13px; margin-top:4px;">${esc(n.body)}</div></div>
+          <button class="action-btn danger no-print" onclick="delNotice(${i})">মুছুন</button>
+        </div>
+      `).join("") || "<p>কোনো নোটিশ নেই।</p>";
+    }
+
+    function updTeacher(i, f, v) { if (!requireTeacher()) return; state.teachers[i][f] = v; saveState(); }
+    function addTeacher() { if (!requireTeacher()) return; state.teachers.push({ name: "", designation: "সহকারী শিক্ষক", subject: "", phone: "" }); saveState(); renderTeachers(); }
+    function delTeacher(i) { if (!requireTeacher()) return; state.teachers.splice(i, 1); saveState(); renderTeachers(); }
+    function addNotice() {
+      if (!requireTeacher()) return;
+      const t = document.getElementById("noticeTitle").value.trim();
+      const b = document.getElementById("noticeBody").value.trim();
+      if (!t) return alert("শিরোনাম লিখুন।");
+      state.notices.unshift({ date: todayStr(), title: t, body: b });
+      document.getElementById("noticeTitle").value = "";
+      document.getElementById("noticeBody").value = "";
+      saveState();
+      renderTeachers();
+    }
+    function delNotice(i) { if (!requireTeacher()) return; state.notices.splice(i, 1); saveState(); renderTeachers(); }
+
+    // --- SETTINGS ---
+    function renderSettings() {
+      document.getElementById("setCloudUrl").value = state.cloudUrl || "";
+      document.getElementById("setCloudKey").value = state.cloudKey || "";
+      document.getElementById("setTeacherPin").value = state.teacherPin || "2026";
+      document.getElementById("setSchoolName").value = state.schoolName;
+      document.getElementById("setSchoolAddr").value = state.schoolAddr;
+      document.getElementById("setYear").value = state.year;
+    }
+
+    function saveSettings() {
+      if (!requireTeacher()) return;
+      state.cloudUrl = document.getElementById("setCloudUrl").value.trim();
+      state.cloudKey = document.getElementById("setCloudKey").value.trim();
+      state.teacherPin = document.getElementById("setTeacherPin").value.trim() || "2026";
+      state.schoolName = document.getElementById("setSchoolName").value.trim() || state.schoolName;
+      state.schoolAddr = document.getElementById("setSchoolAddr").value.trim() || state.schoolAddr;
+      state.year = document.getElementById("setYear").value.trim() || state.year;
+      saveState();
+      renderHeader();
+      updateRoleUI();
+      alert("সেটিংস সংরক্ষিত হয়েছে!");
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Ishorkol_Online_Portal_Backup_2026.json";
+      a.click();
+    }
+
+    function importBackup(e) {
+      if (!requireTeacher()) return;
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          state = Object.assign(defaultState(), JSON.parse(ev.target.result));
+          saveState();
+          renderHeader();
+          updateRoleUI();
+          switchTab(state.activeTab);
+          alert("ব্যাকআপ লোড হয়েছে!");
+        } catch (err) { alert("সঠিক ব্যাকআপ ফাইল দিন।"); }
+      };
+      r.readAsText(f);
+    }
+
+    function factoryReset() {
+      if (!requireTeacher()) return;
+      if (!confirm("সব ডেটা রিসেট করতে চান?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      saveState();
+      renderHeader();
+      updateRoleUI();
+      switchTab("studentPortal");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderCurrentTab() {
+      if (state.activeTab === "studentPortal") renderStudentPortal();
+      else if (state.activeTab === "dashboard") renderDashboard();
+      else if (state.activeTab === "students") renderStudents();
+      else if (state.activeTab === "attendance") renderAttendance();
+      else if (state.activeTab === "results") renderResults();
+      else if (state.activeTab === "reportcard") renderReportCard();
+      else if (state.activeTab === "teachers") renderTeachers();
+      else if (state.activeTab === "settings") renderSettings();
+    }
+
+    renderHeader();
+    updateRoleUI();
+    switchTab(state.activeTab);
+  </script>
+</body>
+</html>
